@@ -18,12 +18,12 @@ Dili is a transport app connecting passengers and drivers, built as a Turborepo 
 - `apps/web`: React + Vite SPA using React Router. The only app with admin/support screens (`/admin`).
 - `apps/mobile`: Expo blank TypeScript app (`index.ts` -> `App.tsx`, screens in `src/screens`). Mirrors user-facing web views; do not add admin screens here.
 - `packages/shared`: platform-agnostic API services, Zod contracts, Zustand stores, and TanStack Query hooks. Do not put DOM or React Native APIs here.
-- Real-time location uses the Socket.IO client (`socket.io-client`, installed in web and mobile but not wired yet).
-- Maps are not installed yet. When added, use Leaflet + OpenStreetMap in `apps/web` only; Leaflet is DOM-only, so mobile maps must use an RN-compatible solution in `apps/mobile`.
+- Real-time location uses the Socket.IO client (`socket.io-client` is installed in web and mobile, not wired yet).
+- Maps: `leaflet`, `react-leaflet`, and `@types/leaflet` are installed in `apps/web` (no map UI yet). Use Leaflet + OpenStreetMap tiles in `apps/web` only; Leaflet is DOM-only, so mobile maps must use an RN-compatible solution in `apps/mobile`.
 
 ## Libraries
 
-- Web: Tailwind CSS v4 (`@tailwindcss/vite`), React Router, React Hook Form + `@hookform/resolvers`, Zod, Axios, TanStack Query, Zustand, React Icons.
+- Web: Tailwind CSS v4 (`@tailwindcss/vite`), React Router, React Hook Form + `@hookform/resolvers`, Zod, Axios, TanStack Query, Zustand, React Icons, Leaflet + React Leaflet.
 - Mobile: reuses React Hook Form, `@hookform/resolvers`, Zod, Axios, TanStack Query, and Zustand. Use React Native-compatible equivalents for web-only packages (router, icons, styling) instead of importing web packages.
 
 ## Domain module convention
@@ -45,7 +45,8 @@ Keep layer ownership strict: services and hooks do not contain UI; stores hold f
 Run from the repo root. Turborepo caches `build`, `lint`, and `typecheck`.
 
 - Install: `pnpm install`
-- Run web + mobile dev servers: `pnpm dev`
+- Web dev server only: `pnpm dev`
+- Mobile dev server only: `pnpm dev:mobile`
 - Single workspace:
   - `pnpm --filter @dili/web dev`
   - `pnpm --filter @dili/mobile start`

@@ -4,7 +4,8 @@
   "version": "0.0.0",
   "packageManager": "pnpm@11.21.0",
   "scripts": {
-    "dev": "turbo run dev",
+    "dev": "turbo run dev --filter=@dili/web",
+    "dev:mobile": "turbo run dev --filter=@dili/mobile",
     "build": "turbo run build",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",

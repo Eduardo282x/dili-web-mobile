@@ -12,14 +12,8 @@ Transport app connecting passengers and drivers. Built as a pnpm + Turborepo mon
 
 ```sh
 pnpm install
-pnpm dev
-```
-
-`pnpm dev` runs the Vite web app and the Expo dev server together through Turborepo. To run one app:
-
-```sh
-pnpm --filter @dili/web dev
-pnpm --filter @dili/mobile start
+pnpm dev          # web app only (Vite)
+pnpm dev:mobile   # mobile app only (Expo)
 ```
 
 For the mobile app, open the project in Expo Go, an Android emulator, or an iOS simulator.
