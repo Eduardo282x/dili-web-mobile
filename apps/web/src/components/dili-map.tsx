@@ -84,7 +84,7 @@ export function DiliMap({
   className = 'h-full w-full',
 }: DiliMapProps) {
   return (
-    <div className={`dili-map overflow-hidden ${className}`}>
+    <div className={`dili-map relative isolate z-0 overflow-hidden ${className}`}>
       <MapContainer
         center={center}
         zoom={zoom}
