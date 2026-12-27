@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Navigate, Route, Routes } from 'react-router';
+import { Navigate, Route, Routes, useLocation } from 'react-router';
 import { AppLayout } from './components/app-layout';
 import { SplashScreen } from './components/splash-screen';
 import { ChatPage } from './pages/chat/chat-page';
@@ -11,7 +11,8 @@ import { TripPage } from './pages/trip/trip-page';
 import { WalletPage } from './pages/wallet/wallet-page';
 
 function App() {
-  const [showSplash, setShowSplash] = useState(true);
+  const location = useLocation();
+  const [showSplash, setShowSplash] = useState(() => location.pathname === '/');
 
   if (showSplash) {
     return <SplashScreen onFinished={() => setShowSplash(false)} />;

@@ -52,16 +52,40 @@ const MARKER_ICONS: Record<DiliMarkerKind, L.DivIcon> = {
   }),
 };
 
-function FitRoute({ route }: { route: LatLng[] }) {
+function FitRoute({
+  route,
+  paddingBottom,
+}: {
+  route: LatLng[];
+  paddingBottom: number;
+}) {
   const map = useMap();
 
   useEffect(() => {
     if (route.length < 2) return;
-    map.fitBounds(L.latLngBounds(route), {
-      paddingTopLeft: [48, 64],
-      paddingBottomRight: [48, 48],
-    });
-  }, [map, route]);
+    let frameId: number | undefined;
+
+    const fit = () => {
+      const size = map.getSize();
+      if (size.x <= 160 || size.y <= 160) {
+        frameId = window.requestAnimationFrame(fit);
+        return;
+      }
+      const safePaddingBottom = Math.min(
+        paddingBottom,
+        Math.max(48, size.y - 160),
+      );
+      map.fitBounds(L.latLngBounds(route), {
+        paddingTopLeft: [48, 64],
+        paddingBottomRight: [48, safePaddingBottom],
+      });
+    };
+
+    fit();
+    return () => {
+      if (frameId !== undefined) window.cancelAnimationFrame(frameId);
+    };
+  }, [map, route, paddingBottom]);
 
   return null;
 }
@@ -72,6 +96,7 @@ interface DiliMapProps {
   route?: LatLng[];
   markers?: DiliMarkerData[];
   fitRoute?: boolean;
+  fitPaddingBottom?: number;
   className?: string;
 }
 
@@ -81,6 +106,7 @@ export function DiliMap({
   route,
   markers = [],
   fitRoute = false,
+  fitPaddingBottom = 48,
   className = 'h-full w-full',
 }: DiliMapProps) {
   return (
@@ -119,7 +145,9 @@ export function DiliMap({
             interactive={false}
           />
         ))}
-        {fitRoute && route && route.length > 1 ? <FitRoute route={route} /> : null}
+        {fitRoute && route && route.length > 1 ? (
+          <FitRoute route={route} paddingBottom={fitPaddingBottom} />
+        ) : null}
       </MapContainer>
     </div>
   );
