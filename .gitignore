@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build and caches
+.turbo/
+dist/
+build/
+web-build/
+*.tsbuildinfo
+
+# Expo
+.expo/
+.expo-shared/
+expo-env.d.ts
+apps/mobile/ios/
+apps/mobile/android/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+pnpm-debug.log*
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

@@ -1,0 +1,7 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+minimumReleaseAgeExclude:
+  - '@hookform/resolvers@7.0.35'
+  - '@tanstack/query-core@5.109.0'
+  - '@tanstack/react-query@5.109.0'
