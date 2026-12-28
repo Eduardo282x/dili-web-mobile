@@ -81,9 +81,12 @@ export function UsersScreen() {
           usersQuery.data.map((user) => (
             <View key={user.id} style={styles.userRow}>
               <View style={styles.userInfo}>
-                <Text style={styles.userName}>{user.name}</Text>
+                <Text style={styles.userName}>
+                  {user.firstName} {user.lastName}
+                </Text>
                 <Text style={styles.userMeta}>{user.email}</Text>
                 <Text style={styles.userMeta}>{user.phone}</Text>
+                <Text style={styles.userMeta}>{user.nationalId}</Text>
               </View>
               <View style={styles.badge}>
                 <Text style={styles.badgeText}>{roleLabels[user.role]}</Text>

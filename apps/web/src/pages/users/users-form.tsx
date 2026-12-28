@@ -23,7 +23,9 @@ export function UsersForm() {
   } = useForm<UserFormValues>({
     resolver: zodResolver(createUserSchema),
     defaultValues: {
-      name: '',
+      firstName: '',
+      lastName: '',
+      nationalId: '',
       email: '',
       phone: '',
       role: 'passenger',
@@ -49,17 +51,51 @@ export function UsersForm() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="user-name" className="mb-1 block text-sm font-medium text-slate-700">
-            Nombre
+          <label htmlFor="user-first-name" className="mb-1 block text-sm font-medium text-slate-700">
+            Nombres
           </label>
           <input
-            id="user-name"
+            id="user-first-name"
             type="text"
-            autoComplete="name"
-            {...register('name')}
+            autoComplete="given-name"
+            {...register('firstName')}
             className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
           />
-          {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name.message}</p>}
+          {errors.firstName && (
+            <p className="mt-1 text-xs text-red-600">{errors.firstName.message}</p>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor="user-last-name" className="mb-1 block text-sm font-medium text-slate-700">
+            Apellidos
+          </label>
+          <input
+            id="user-last-name"
+            type="text"
+            autoComplete="family-name"
+            {...register('lastName')}
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          />
+          {errors.lastName && (
+            <p className="mt-1 text-xs text-red-600">{errors.lastName.message}</p>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor="user-national-id" className="mb-1 block text-sm font-medium text-slate-700">
+            Cédula
+          </label>
+          <input
+            id="user-national-id"
+            type="text"
+            autoComplete="off"
+            {...register('nationalId')}
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+          />
+          {errors.nationalId && (
+            <p className="mt-1 text-xs text-red-600">{errors.nationalId.message}</p>
+          )}
         </div>
 
         <div>
